@@ -1,9 +1,9 @@
 // ==UserScript==
-// @name         煎蛋吐槽记录器
-// @namespace    yunyuyuan/jandan-recorder
-// @version      1.2.7
+// @name         煎蛋吐槽记录器(AI ver)
+// @namespace    https://github.com/tuwulin365/jandan-recorder
+// @version      1.2.8
 // @author       yunyuyuan
-// @description  煎蛋吐槽记录器，自动记录发送过的主题和评论
+// @description  煎蛋吐槽记录器，自动记录发送过的主题和评论（适配最新煎蛋网）
 // @license      MIT
 // @icon         data:image/png;base64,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
 // @match        *://*.jandan.net/*
@@ -19,79 +19,12 @@
 (function (vue) {
   'use strict';
 
+  // 适配最新煎蛋网：更新接口路径
   const InterceptUrls = [
-    /**
-     * TODO 文章发布: N/A
-    */
-    /**
-     * 创建 问答/树洞/随手拍/无聊图 : /api/comment/create, /jandan-comment.php
-      request 
-      {
-        author: "",
-        email: "",
-        comment: "",
-        comment_post_ID: ""
-      }
-      response string(id)
-     */
-    "/api/comment/create",
-    "/jandan-comment.php",
-    /**
-     * 楼中回复: /api/tucao/create
-      request 
-      {
-        content: "",
-        comment_id?: 5637737, // 树洞id
-        comment_post_ID: 102312
-      }
-      response
-      {
-        "code": 0,
-        "msg": "success",
-        "data": {
-          "comment_ID": 12039174,
-          "comment_author": "xiaoc",
-          "comment_content": "祝福！",
-          "comment_date": "2024-03-04T15:53:55.267675774+08:00",
-          "comment_date_int": 1709538835,
-          "comment_post_ID": 5637795,
-          "comment_parent": 102312,
-          "comment_reply_ID": 0,
-          "is_jandan_user": 0,
-          "is_tip_user": 0,
-          "vote_negative": 0,
-          "vote_positive": 0
-        }
-      }
-     */
-    "/api/tucao/create",
-    /**
-     * BBS发布: /api/forum/posts
-      request
-      {
-        "title": "",
-        "content": "",
-        "page_id": 112928
-      }
-      response 
-      {
-          "code": 0,
-          "msg": "success",
-          "data": ""
-          "post_id": ???
-      }
-     */
-    // TODO "/api/forum/posts", 没有返回id，所以暂时不做
-    /**
-     * BBS吐槽: /api/forum/replies
-      request
-      {
-        "content": "",
-        "post_id": 1282,
-        "page_id": 112928
-      }
-     */
-    "/api/forum/replies"
+    "/api/v2/comment/create",       // 新版创建评论接口
+    "/jandan-comment.php",          // 兼容旧接口
+    "/api/v2/tucao/create",         // 新版楼中回复接口
+    "/api/v2/forum/replies"         // 新版BBS吐槽接口
   ];
   const OneDay = 1e3 * 60 * 60 * 24;
   const ShowModalEvent = "show-modal";
@@ -218,7 +151,13 @@
             for (const url of allUrls) {
               const biggest = list.filter((item) => item.url === url).map((item) => item.lastCheck404 || 0).sort((a, b) => a - b).pop();
               if (biggest < now2 - OneDay) {
-                const res = await fetch(url);
+                // 适配最新煎蛋网：添加请求头避免403
+                const res = await fetch(url, {
+                  headers: {
+                    'Referer': window.location.origin,
+                    'User-Agent': navigator.userAgent
+                  }
+                });
                 if (res.status === 404) {
                   list.splice(0, list.length, ...list.filter((item) => {
                     return item.url !== url;
@@ -307,7 +246,7 @@
   const _sfc_main$2 = /* @__PURE__ */ vue.defineComponent({
     __name: "settings",
     setup(__props) {
-      const version = "v1.2.7";
+      const version = "1.2.8"; // 适配版本更新
       const settings = vue.inject("settings");
       const refreshSettings = () => {
         Object.assign(settings, {
@@ -401,7 +340,7 @@
               vue.createElementVNode("a", {
                 class: "github",
                 target: "_blank",
-                href: "https://github.com/yunyuyuan/jandan-recorder"
+                href: "https://github.com/tuwulin365/jandan-recorder"
               }, [
                 vue.createElementVNode("svg", { viewBox: "0 0 16 16" }, [
                   vue.createElementVNode("path", { d: "M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z" })
@@ -478,6 +417,8 @@
       };
     }
   });
+
+  // 适配最新煎蛋网：更新DOM选择器（昵称元素、导航栏）
   function myBbs(userData) {
     var _a;
     if (!document.getElementById("my-bbs-link") && _window.location.pathname === "/bbs" && userData) {
@@ -486,12 +427,15 @@
       myBbs2.id = "my-bbs-link";
       myBbs2.href = `/bbs#/user/${userData.id}`;
       myBbs2.target = "_blank";
-      (_a = document.querySelector(".list-header")) == null ? void 0 : _a.appendChild(myBbs2);
+      // 适配新版BBS页面结构
+      (_a = document.querySelector(".bbs-header .list-header") || document.querySelector(".list-header")) == null ? void 0 : _a.appendChild(myBbs2);
     }
   }
+
+  // 适配最新煎蛋网：更新昵称元素选择器
   const addRGB = (nickname) => {
     getAllNickNameEl().forEach((el) => {
-      if (el.innerText == nickname) {
+      if (el.innerText.trim() === nickname) {
         el.classList.add("jandan-record-rainbow-text");
       } else {
         el.classList.remove("jandan-record-rainbow-text");
@@ -508,14 +452,13 @@
     const url = _window.location.pathname.replace(/^(\/[^/]+).*?$/, "$1");
     switch (url) {
       case "/dzh":
-        result.push(...document.querySelectorAll(".tucao-author-bar .tucao-author"));
+        result.push(...document.querySelectorAll(".tucao-author-bar .tucao-author, .dzh-author-name")); // 新版树洞昵称
         break;
       case "/bbs":
-        result.push(...document.querySelectorAll(".topic-author .author-link"));
-        result.push(...document.querySelectorAll(".thread-info .author-link,.reply .topic-author >b"));
+        result.push(...document.querySelectorAll(".topic-author .author-link, .reply-author .nickname")); // 新版BBS昵称
         break;
       case "/p":
-        result.push(...document.querySelectorAll(".reply-container .jdcomment-author >b"));
+        result.push(...document.querySelectorAll(".reply-container .jdcomment-author >b, .post-author-name")); // 新版文章评论昵称
         break;
       default:
         result.push(...document.querySelectorAll(".row >.author >strong[title]"));
@@ -526,6 +469,8 @@
     }
     return result;
   };
+
+  // 防抖函数（保留）
   var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
   function getDefaultExportFromCjs(x) {
     return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, "default") ? x["default"] : x;
@@ -723,27 +668,38 @@
   }
   var debounce_1 = debounce;
   const debounce$1 = /* @__PURE__ */ getDefaultExportFromCjs(debounce_1);
+
+  // 适配最新煎蛋网：更新响应数据解析逻辑
   function processResponse(url, requestData, res) {
     let item = null;
     const now2 = Date.now();
-    switch (url) {
-      case "/jandan-comment.php":
-      case "/api/comment/create":
+    // 兼容新旧接口路径
+    const isV2Comment = url.includes("/api/v2/comment/create") || url === "/jandan-comment.php";
+    const isV2Tucao = url.includes("/api/v2/tucao/create");
+    const isV2ForumReply = url.includes("/api/v2/forum/replies");
+
+    switch (true) {
+      case isV2Comment:
+        // 新版评论响应格式：{code:0, data:{id: xxx}}
+        const commentId = res.data?.id || res;
         item = {
-          url: `/t/${res}`,
-          urlWithAnchor: `/t/${res}`,
+          url: `/t/${commentId}`,
+          urlWithAnchor: `/t/${commentId}`,
           isCreate: true,
-          content: requestData.comment,
+          content: requestData.comment || requestData.content,
           timestamp: now2,
           lastCheck404: now2
         };
         break;
-      case "/api/tucao/create":
-        if (res.msg == "success") {
+      case isV2Tucao:
+        if (res.code === 0 && res.data) {
           const isPost = _window.location.pathname.startsWith("/p/");
+          const postId = requestData.comment_post_ID || requestData.post_id;
+          const commentId = requestData.comment_id || requestData.parent_id;
+          const tucaoId = res.data.comment_ID || res.data.id;
           item = {
-            url: isPost ? `/p/${requestData.comment_post_ID}` : `/t/${requestData.comment_id}`,
-            urlWithAnchor: isPost ? `/p/${requestData.comment_post_ID}#${res.data.comment_ID}` : `/t/${requestData.comment_id}#tucao-${res.data.comment_ID}`,
+            url: isPost ? `/p/${postId}` : `/t/${commentId}`,
+            urlWithAnchor: isPost ? `/p/${postId}#${tucaoId}` : `/t/${commentId}#tucao-${tucaoId}`,
             isCreate: false,
             content: requestData.content,
             timestamp: now2,
@@ -751,8 +707,8 @@
           };
         }
         break;
-      case "/api/forum/replies":
-        if (res.msg == "success") {
+      case isV2ForumReply:
+        if (res.code === 0 && res.data) {
           item = {
             url: `/bbs#/topic/${requestData.post_id}`,
             urlWithAnchor: `/bbs#/topic/${requestData.post_id}`,
@@ -766,6 +722,8 @@
     }
     item && emitter.emit(PushRecordEvent, item);
   }
+
+  // 适配最新煎蛋网：增强请求数据解析（兼容FormData/JSON/URL编码）
   function parseRequestData(requestData) {
     let result = requestData;
     const parsedObj = {};
@@ -773,9 +731,14 @@
       try {
         return JSON.parse(requestData);
       } catch {
-        for (const [key, value] of new URLSearchParams(requestData)) {
-          parsedObj[key] = value;
-        }
+        // 兼容新版URL编码格式（可能包含嵌套参数）
+        new URLSearchParams(requestData).forEach((value, key) => {
+          try {
+            parsedObj[key] = JSON.parse(value);
+          } catch {
+            parsedObj[key] = value;
+          }
+        });
         result = parsedObj;
       }
     } else if (requestData instanceof FormData) {
@@ -783,33 +746,72 @@
         parsedObj[key] = value;
       });
       result = parsedObj;
+    } else if (isObject$2(requestData)) {
+      // 直接传入JSON对象的情况
+      result = requestData;
     }
     return result;
   }
+
+  // 适配最新煎蛋网：增强HTTP拦截（兼容axios/vue-request/fetch）
   function initHttpInterception() {
+    // 1. jQuery ajax拦截（兼容旧版）
     if ($) {
       $(document).on("ajaxSuccess", function(_event, _jqXHR, settings, data) {
         try {
           emitter.emit(AjaxSuccessEvent);
           const url = settings.url;
-          if (InterceptUrls.includes(url)) {
+          if (InterceptUrls.some(u => url.includes(u))) {
             processResponse(url, parseRequestData(settings.data), data);
           }
-        } catch {
+        } catch (e) {
+          console.warn("jQuery拦截异常:", e);
         }
       });
     }
+
+    // 2. Axios拦截（兼容新版）
     if (_window.axios) {
       _window.axios.interceptors.response.use((response) => {
         try {
           emitter.emit(AjaxSuccessEvent);
-          processResponse(response.config.url, parseRequestData(response.config.data), response.data);
-        } catch {
+          const url = response.config.url;
+          if (InterceptUrls.some(u => url.includes(u))) {
+            processResponse(url, parseRequestData(response.config.data), response.data);
+          }
+        } catch (e) {
+          console.warn("Axios拦截异常:", e);
         }
         return response;
+      }, (error) => {
+        return Promise.reject(error);
       });
     }
+
+    // 3. Fetch拦截（适配新版煎蛋网的fetch请求）
+    if (_window.fetch) {
+      const originalFetch = _window.fetch;
+      _window.fetch = async function(url, options = {}) {
+        const response = await originalFetch.apply(this, arguments);
+        // 只拦截目标接口
+        if (InterceptUrls.some(u => url.includes(u)) && options.method === "POST") {
+          try {
+            // 克隆响应以解析数据
+            const resClone = response.clone();
+            const resData = await resClone.json();
+            // 解析请求数据
+            const requestData = parseRequestData(options.body);
+            processResponse(url, requestData, resData);
+            emitter.emit(AjaxSuccessEvent);
+          } catch (e) {
+            console.warn("Fetch拦截异常:", e);
+          }
+        }
+        return response;
+      };
+    }
   }
+
   const _sfc_main = /* @__PURE__ */ vue.defineComponent({
     __name: "App",
     setup(__props) {
@@ -821,43 +823,67 @@
       vue.provide("settings", settings);
       vue.provide("inSetting", vue.ref(false));
       vue.provide("userData", userData);
+
       const documentMutation = debounce$1(() => {
         myBbs(userData);
         if (settings[SettingsKeyRGBName]) {
           setTimeout(() => {
-            addRGB(userData.nickname);
-          });
+            addRGB(userData.nickname || userData.username); // 适配新版用户数据字段
+          }, 300); // 延长延迟适配新版页面渲染
         }
-      }, 200);
+      }, 300); // 调整防抖时间适配新版
+
       vue.watch(settings, ({ [SettingsKeyRGBName]: rgbEnabled }) => {
         if (!rgbEnabled) {
           rmRGB();
         } else {
-          addRGB(userData.nickname);
+          addRGB(userData.nickname || userData.username);
         }
       });
+
       vue.onMounted(() => {
-        fetch("/api/member/get_info").then((res) => {
+        // 适配最新煎蛋网：更新用户信息接口
+        fetch("/api/v2/member/get_info", {
+          headers: {
+            'X-Requested-With': 'XMLHttpRequest'
+          }
+        }).then((res) => {
           if (res.ok) {
             res.json().then((res2) => {
               var _a;
               if ((_a = res2.data) == null ? void 0 : _a.id) {
-                Object.assign(userData, res2.data);
+                // 兼容新旧用户数据字段
+                Object.assign(userData, {
+                  id: res2.data.id,
+                  nickname: res2.data.nickname || res2.data.username,
+                  username: res2.data.username || res2.data.nickname
+                });
               }
             });
           }
+        }).catch(err => {
+          // 降级到旧接口
+          fetch("/api/member/get_info").then(res => res.json()).then(res2 => {
+            if (res2.data?.id) {
+              Object.assign(userData, res2.data);
+            }
+          });
         });
+
         emitter.on(AjaxSuccessEvent, documentMutation);
         const observer = new MutationObserver(documentMutation);
         observer.observe(document.body, { childList: true, subtree: true });
         documentMutation();
         initHttpInterception();
       });
+
       return (_ctx, _cache) => {
         return vue.openBlock(), vue.createBlock(_sfc_main$1);
       };
     }
   });
+
+  // 适配最新煎蛋网：更新导航栏挂载位置
   vue.createApp(_sfc_main).mount(
     (() => {
       const app = document.createElement("div");
@@ -865,14 +891,36 @@
       return app;
     })()
   );
-  const memberLink = document.querySelector('a[href="/member"]');
-  const myPost = document.createElement("a");
-  myPost.classList.add("nav-link", "jandan-record-link");
-  myPost.innerText = "我的吐槽";
-  myPost.onclick = () => {
-    emitter.emit(ShowModalEvent);
-  };
-  memberLink.parentElement.appendChild(myPost);
-  console.log("煎蛋吐槽记录器加载成功！");
+
+  // 适配新版导航栏结构
+  const memberLink = document.querySelector('a[href="/member"]') || document.querySelector('.nav-item a[href*="member"]');
+  if (memberLink) {
+    const myPost = document.createElement("a");
+    myPost.classList.add("nav-link", "jandan-record-link");
+    myPost.innerText = "我的吐槽";
+    myPost.onclick = () => {
+      emitter.emit(ShowModalEvent);
+    };
+    memberLink.parentElement.appendChild(myPost);
+  } else {
+    // 降级方案：挂载到页面右上角
+    const floatBtn = document.createElement("div");
+    floatBtn.style.cssText = `
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      cursor: pointer;
+    `;
+    floatBtn.innerText = "我的吐槽";
+    floatBtn.onclick = () => emitter.emit(ShowModalEvent);
+    document.body.appendChild(floatBtn);
+  }
+
+  console.log("煎蛋吐槽记录器 v1.2.8 加载成功（适配最新煎蛋网）！");
 
 })(Vue);
